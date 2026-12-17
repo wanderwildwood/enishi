@@ -17,8 +17,8 @@ android {
         // The Kompakt runs Android 12 (API 31); nothing here needs anything newer.
         minSdk = 25  // below 26 so java.time is desugared, as DAVx5 builds (sync engine)
         targetSdk = 31
-        versionCode = 72
-        versionName = "0.2.44"
+        versionCode = 73
+        versionName = "0.2.45"
     }
 
     // A real keystore in signing/ signs every build type when it is present, so the
