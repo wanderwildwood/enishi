@@ -38,24 +38,22 @@ import com.wanderwildwood.enishi.data.ContactsSync
 import com.wanderwildwood.enishi.data.Group
 import com.wanderwildwood.enishi.data.Person
 
-/** The list's tabs, in the order they stand. Groups is there only while there are groups. */
+/** The list's tabs, in the order they stand. */
 const val TAB_ALL = 0
 const val TAB_FAVOURITES = 1
 const val TAB_GROUPS = 2
 
 /**
- * Whether Back on the list goes to All rather than leaving the app: from any tab but All, as long
- * as that tab is the one showing (a Groups tab with no groups left already shows All).
+ * Whether Back on the list goes to All rather than leaving the app: from any tab but All.
  */
-internal fun backGoesToAll(tab: Int, hasGroups: Boolean): Boolean =
-    tab != TAB_ALL && !(tab == TAB_GROUPS && !hasGroups)
+internal fun backGoesToAll(tab: Int): Boolean = tab != TAB_ALL
 
 /**
  * Where the app opens, in the house's look, as Phone and Messaging have it: the plain title, and
  * along the top right search, a + for someone new, the cog for settings and the `i` for About.
  * The + is up there rather than floating at the foot of the list, so no page of the list gives up
  * a row to keep clear of it. Under the bar, tabs: All, Favourites — the people starred here, who
- * are the Phone app's favourites too — and Groups, while the address book has any.
+ * are the Phone app's favourites too — and Groups, whose first row makes a new one.
  *
  * A long press on anyone starts choosing several: a box beside every row, the count in the bar,
  * and Merge, Share and Delete along the foot. Back, or the cross, stops.
@@ -69,6 +67,8 @@ fun HomeScreen(
     listStates: List<LazyListState>,
     onOpen: (Person) -> Unit,
     onGroup: (Group) -> Unit,
+    /** A name for a new group, from the first row of the Groups tab. */
+    onNewGroup: (String) -> Unit,
     onNew: () -> Unit,
     onSearch: () -> Unit,
     onSettings: () -> Unit,
@@ -85,9 +85,8 @@ fun HomeScreen(
     onUndo: () -> Unit = {},
 ) {
     val choosing = chosen.isNotEmpty()
-    // A tab chosen while there were groups, and there are none now, falls back to All.
-    val hasGroups = model.groups.isNotEmpty()
-    val shown = if (tab == TAB_GROUPS && !hasGroups) TAB_ALL else tab
+    val shown = if (tab in TAB_ALL..TAB_GROUPS) tab else TAB_ALL
+    var namingGroup by remember { mutableStateOf(false) }
     Scaffold(
         containerColor = MaterialTheme.colorScheme.surface,
         topBar = {
@@ -138,10 +137,10 @@ fun HomeScreen(
                         asked++
                     }
                 }
-                val labels = listOfNotNull(
+                val labels = listOf(
                     stringResource(R.string.tab_all),
                     stringResource(R.string.tab_favourites),
-                    if (hasGroups) stringResource(R.string.tab_groups) else null,
+                    stringResource(R.string.tab_groups),
                 )
                 StoneTabs(labels = labels, selected = shown, onSelect = onTab)
                 if (asked > 0) {
@@ -155,7 +154,7 @@ fun HomeScreen(
                 }
                 val rest = Modifier.weight(1f).fillMaxWidth()
                 when (shown) {
-                    TAB_GROUPS -> GroupList(model.groups, listStates[TAB_GROUPS], rest, onGroup, onPullAtTop = pull)
+                    TAB_GROUPS -> GroupList(model.groups, listStates[TAB_GROUPS], rest, onGroup, onNew = { namingGroup = true }, onPullAtTop = pull)
                     else -> {
                         val people = if (shown == TAB_FAVOURITES) model.people.filter { it.starred } else model.people
                         if (people.isEmpty()) {
@@ -176,11 +175,23 @@ fun HomeScreen(
             }
         }
     }
+    if (namingGroup) {
+        GroupNameDialog(
+            title = stringResource(R.string.group_new),
+            start = "",
+            groups = model.groups,
+            onDismiss = { namingGroup = false },
+        ) { name ->
+            namingGroup = false
+            onNewGroup(name)
+        }
+    }
 }
 
 /**
  * The groups, one row each with how many are in it. Two groups of the same name kept in two
- * accounts are two rows, each saying where it is kept, since they are two lists.
+ * accounts are two rows, each saying where it is kept, since they are two lists. Above them, the
+ * row that makes a new group.
  */
 @Composable
 private fun GroupList(
@@ -188,11 +199,13 @@ private fun GroupList(
     state: LazyListState,
     modifier: Modifier,
     onGroup: (Group) -> Unit,
+    onNew: () -> Unit,
     onPullAtTop: (() -> Unit)? = null,
 ) {
     val context = androidx.compose.ui.platform.LocalContext.current
     val twice = remember(groups) { groups.groupingBy { it.title }.eachCount().filterValues { it > 1 }.keys }
     PagedColumn(modifier, state = state, onPullAtTop = onPullAtTop, showCutRow = true) {
+        item(key = "new") { PlainRow(stringResource(R.string.group_new), bold = true, onPress = onNew) }
         items(groups, key = { it.id }) { g ->
             val count = pluralStringResource(R.plurals.group_size, g.size, g.size)
             NameRow(
@@ -274,33 +287,5 @@ private fun ChosenBar(count: Int, onMerge: () -> Unit, onShare: () -> Unit, onDe
 internal fun Quiet(text: String, modifier: Modifier) {
     Box(modifier.padding(16.dp), contentAlignment = Alignment.TopStart) {
         TextMMD(text = text, style = MaterialTheme.typography.bodyLarge)
-    }
-}
-
-/**
- * Everyone in one group, from the Groups tab: the group's name in the bar and its people as the
- * list draws them. Read again whenever the contacts change, so a person put in or taken out
- * elsewhere shows here.
- */
-@Composable
-fun GroupScreen(model: BookModel, groupId: Long, onBack: () -> Unit, onOpen: (Person) -> Unit) {
-    val group = model.groups.firstOrNull { it.id == groupId }
-    var members by remember(groupId) { mutableStateOf<Set<Long>?>(null) }
-    LaunchedEffect(groupId, model.people) { members = model.io { it.members(groupId) }.getOrNull() ?: emptySet() }
-    val state = rememberLazyListState()
-    Scaffold(
-        containerColor = MaterialTheme.colorScheme.surface,
-        topBar = {
-            Bar(
-                title = { BarTitle(group?.title ?: "") },
-                navigationIcon = { BarButton(Icons.Back, stringResource(R.string.cd_back), onBack) },
-            )
-        },
-    ) { padding ->
-        val body = Modifier.fillMaxSize().padding(padding).background(MaterialTheme.colorScheme.surface)
-        val ids = members ?: return@Scaffold
-        val people = model.people.filter { it.id in ids }
-        if (people.isEmpty()) Quiet(stringResource(R.string.group_empty), body)
-        else PeopleList(people = people, state = state, modifier = body, onOpen = onOpen)
     }
 }

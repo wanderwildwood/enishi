@@ -24,6 +24,21 @@
         <item quantity="other">%1$d Personen</item>
     </plurals>
     <string name="group_empty">Noch niemand in dieser Gruppe.</string>
+    <string name="group_new">Neue Gruppe</string>
+    <string name="group_edit_title">Gruppe</string>
+    <string name="group_name_hint">Name der Gruppe</string>
+    <string name="group_name_taken">Eine Gruppe mit diesem Namen gibt es schon.</string>
+    <string name="group_cancel">Abbrechen</string>
+    <string name="group_delete">Gruppe löschen</string>
+    <string name="group_delete_armed">Gruppe löschen — noch einmal tippen</string>
+    <string name="cd_group_add">Personen hinzufügen</string>
+    <string name="cd_group_edit">Gruppe umbenennen oder löschen</string>
+    <string name="group_add_title">Zu %1$s hinzufügen</string>
+    <string name="group_add">Hinzufügen</string>
+    <string name="group_add_none">Alle sind schon in dieser Gruppe.</string>
+    <string name="group_add_only">Nur Personen, die in %1$s gespeichert sind, können in diese Gruppe.</string>
+    <string name="group_remove">Aus Gruppe entfernen</string>
+    <string name="group_failed">Die Kontakte des Telefons haben diese Änderung nicht angenommen.</string>
     <string name="all_empty">Noch keine Kontakte.</string>
     <string name="all_empty_new">Jemanden hinzufügen</string>
     <string name="all_empty_import">Aus einer Datei lesen</string>

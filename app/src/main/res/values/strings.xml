@@ -25,6 +25,23 @@
         <item quantity="other">%1$d people</item>
     </plurals>
     <string name="group_empty">Nobody in this group yet.</string>
+    <string name="group_new">New group</string>
+    <string name="group_edit_title">Group</string>
+    <string name="group_name_hint">Group name</string>
+    <string name="group_name_taken">There is already a group with this name.</string>
+    <string name="group_cancel">Cancel</string>
+    <string name="group_delete">Delete group</string>
+    <string name="group_delete_armed">Delete group — tap again</string>
+    <string name="cd_group_add">Add people</string>
+    <string name="cd_group_edit">Rename or delete group</string>
+    <!-- Top bar of the list of people to put in a group; %1$s is the group's name -->
+    <string name="group_add_title">Add to %1$s</string>
+    <string name="group_add">Add</string>
+    <string name="group_add_none">Everyone is already in this group.</string>
+    <!-- %1$s is where the group is kept: Phone, or an account's name -->
+    <string name="group_add_only">Only people kept in %1$s can join this group.</string>
+    <string name="group_remove">Remove from group</string>
+    <string name="group_failed">The phone\'s contacts would not take that change.</string>
     <string name="all_empty">No contacts yet.</string>
     <string name="all_empty_new">Add someone</string>
     <string name="all_empty_import">Read them from a file</string>

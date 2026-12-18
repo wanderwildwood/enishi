@@ -30,7 +30,10 @@ at a time.
 ## What it does
 
 - **Everyone in one plain list**, in the phone's own language and order, under three tabs:
-  All, Favorites, and Groups when the address book has any. A group opens to the people in it.
+  All, Favorites, and Groups. A group opens to the people in it.
+- **Groups you make yourself.** New group is the first row of the Groups tab. On a group's page
+  the + ticks people into it, the pencil renames or deletes it, and a long press on anyone
+  starts choosing people to take out. Nobody is deleted with a group.
   The tab last chosen is the one the app opens on.
 - **Its own sync, without DAVx5.** Under Settings, Contacts server, pick Nextcloud, iCloud, Zoho
   or another CardDAV server, sign in with an app password, and choose which address books to keep

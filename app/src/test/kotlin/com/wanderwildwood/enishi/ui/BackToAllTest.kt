@@ -7,18 +7,12 @@ import org.junit.Test
 class BackToAllTest {
     @Test
     fun backFromAllLeavesTheApp() {
-        assertFalse(backGoesToAll(TAB_ALL, hasGroups = true))
-        assertFalse(backGoesToAll(TAB_ALL, hasGroups = false))
+        assertFalse(backGoesToAll(TAB_ALL))
     }
 
     @Test
     fun backFromFavoritesOrGroupsGoesToAll() {
-        assertTrue(backGoesToAll(TAB_FAVOURITES, hasGroups = false))
-        assertTrue(backGoesToAll(TAB_GROUPS, hasGroups = true))
-    }
-
-    @Test
-    fun aGroupsTabWithNoGroupsLeftAlreadyShowsAllSoBackLeaves() {
-        assertFalse(backGoesToAll(TAB_GROUPS, hasGroups = false))
+        assertTrue(backGoesToAll(TAB_FAVOURITES))
+        assertTrue(backGoesToAll(TAB_GROUPS))
     }
 }

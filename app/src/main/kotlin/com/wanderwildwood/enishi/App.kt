@@ -52,6 +52,7 @@ import com.wanderwildwood.enishi.ui.CardsScreen
 import com.wanderwildwood.enishi.ui.CallsScreen
 import com.wanderwildwood.enishi.ui.DetailScreen
 import com.wanderwildwood.enishi.ui.EditScreen
+import com.wanderwildwood.enishi.ui.GroupAddScreen
 import com.wanderwildwood.enishi.ui.GroupScreen
 import com.wanderwildwood.enishi.ui.HomeScreen
 import com.wanderwildwood.enishi.ui.TAB_ALL
@@ -81,6 +82,8 @@ sealed interface Route {
     data class Calls(val id: Long) : Route
     /** Everyone in one group, from the list's Groups tab. */
     data class Group(val id: Long) : Route
+    /** Ticking who else goes into a group, from the + on its page. */
+    data class GroupAdd(val id: Long) : Route
     data class Edit(val card: Card?, val seed: Draft, val account: Account) : Route
     data object Settings : Route
     /** Settings > Contacts server: Connections' own CardDAV sync account. */
@@ -187,7 +190,7 @@ fun App(activity: ComponentActivity, asked: Asked, fromElsewhere: Boolean) {
         when {
             stack.lastOrNull() == Route.Home && chosen.isNotEmpty() -> chosen = emptySet()
             // Back from Favorites or Groups goes to All; only Back from All leaves the app.
-            stack.size <= 1 && stack.lastOrNull() == Route.Home && backGoesToAll(tab, model.groups.isNotEmpty()) -> {
+            stack.size <= 1 && stack.lastOrNull() == Route.Home && backGoesToAll(tab) -> {
                 tab = TAB_ALL
                 model.prefs.homeTab = TAB_ALL
                 removed = emptyList()
@@ -260,6 +263,15 @@ fun App(activity: ComponentActivity, asked: Asked, fromElsewhere: Boolean) {
             listStates = listStates,
             onOpen = { push(Route.Detail(it.id)) },
             onGroup = { push(Route.Group(it.id)) },
+            onNewGroup = { name ->
+                scope.launch {
+                    // Kept where new contacts are, so the next person added can be put straight in.
+                    val account = model.newContactAccount()
+                    val id = model.io { it.createGroup(name, account) }.getOrNull()
+                    model.refresh()
+                    if (id != null) push(Route.Group(id)) else homeNotice = context.getString(R.string.group_failed)
+                }
+            },
             onNew = { newContact() },
             onSearch = { push(Route.Search) },
             onSettings = { push(Route.Settings) },
@@ -326,7 +338,8 @@ fun App(activity: ComponentActivity, asked: Asked, fromElsewhere: Boolean) {
             },
         )
         is Route.Calls -> CallsScreen(model, top.id, ::back)
-        is Route.Group -> GroupScreen(model, top.id, ::back) { push(Route.Detail(it.id)) }
+        is Route.Group -> GroupScreen(model, top.id, ::back, onAdd = { push(Route.GroupAdd(top.id)) }) { push(Route.Detail(it.id)) }
+        is Route.GroupAdd -> GroupAddScreen(model, top.id, ::back)
         is Route.Edit -> EditScreen(
             model, top.card, top.seed, top.account,
             onSaved = { id ->
