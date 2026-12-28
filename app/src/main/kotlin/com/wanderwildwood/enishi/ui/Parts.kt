@@ -351,7 +351,7 @@ internal fun Bar(
     navigationIcon: @Composable () -> Unit = {},
     actions: @Composable androidx.compose.foundation.layout.RowScope.() -> Unit = {},
 ) {
-    com.mudita.mmd.components.top_app_bar.TopAppBarMMD(
+    TopAppBarMMD(
         title = title,
         navigationIcon = navigationIcon,
         actions = actions,
