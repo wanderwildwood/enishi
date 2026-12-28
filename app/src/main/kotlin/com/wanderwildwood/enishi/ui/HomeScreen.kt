@@ -32,7 +32,6 @@ import androidx.compose.ui.unit.dp
 import com.mudita.mmd.components.checkbox.CheckboxMMD
 import com.mudita.mmd.components.divider.HorizontalDividerMMD
 import com.mudita.mmd.components.text.TextMMD
-import com.mudita.mmd.components.top_app_bar.TopAppBarMMD
 import com.wanderwildwood.enishi.R
 import com.wanderwildwood.enishi.data.ContactsSync
 import com.wanderwildwood.enishi.data.Group
