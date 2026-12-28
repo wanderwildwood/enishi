@@ -88,7 +88,7 @@ fun SettingsScreen(
                     )
                 }
             }
-            item {
+            if (DarkMode.ownSwitch(context)) item {
                 PlainRow(
                     ruled = false,
                     title = stringResource(R.string.settings_dark),
