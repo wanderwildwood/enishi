@@ -3,8 +3,8 @@ package com.wanderwildwood.enishi.ui
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -26,6 +26,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.toggleableState
+import androidx.compose.ui.state.ToggleableState
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -251,7 +255,7 @@ internal fun PersonRow(
         // Regular weight, as every name in a list here is: bold is kept for what needs attention.
         AnnotatedString(name),
         note = note,
-        leading = chosen?.let { on -> { CheckboxMMD(checked = on, onCheckedChange = { onPress() }) } },
+        leading = chosen?.let { on -> { CheckboxMMD(checked = on, onCheckedChange = { onPress() }, modifier = Modifier.semantics { contentDescription = name; toggleableState = ToggleableState(on) }) } },
         onLongPress = onLongPress,
         onPress = onPress,
     )
