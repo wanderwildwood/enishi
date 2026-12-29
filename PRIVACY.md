@@ -1,5 +1,7 @@
 # Privacy
 
+Last updated 29 December 2026.
+
 Connections sends nothing anywhere, unless you sign in to your own contacts server: then it
 syncs the address books you chose with that server, and with nothing else.
 
@@ -106,3 +108,13 @@ Since Connections keeps what it stores only on your phone, you can exercise most
 
 If you point Connections at a server of your own, what that server keeps is yours to manage.
 <!-- /shared-about privacy section -->
+
+<!-- shared-about legal section -->
+## Legal basis (EU / EEA and UK)
+
+The app gives the developer no personal data, so the developer needs no legal basis for it under the GDPR. What the app does on this phone, it does for you and for your own use. When it contacts a service or a server, it does so to provide a feature you use (Article 6(1)(b) GDPR).
+
+## How long data is kept
+
+What the app keeps on this phone stays until you delete it, clear the app's data in Android's settings or uninstall the app. Anything saved, shared or synced outside the app stays there until it is removed there. How long a service or a server keeps a request is set by whoever runs it.
+<!-- /shared-about legal section -->
