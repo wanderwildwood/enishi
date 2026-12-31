@@ -379,45 +379,6 @@
     <string name="home_account_own_kept">Deine andere Anmeldung ist noch da: Ihre Änderungen konnten nicht gesendet werden. Entferne sie, sobald sie gesendet sind, oder wenn du sie aufgeben willst.</string>
     <string name="davsync_address_book_label">Adressbuch von Connections</string>
 
-    <!-- The shared davsync module's strings, worded as in Datebook -->
-    <string name="davsync_use_app" tools:ignore="ExtraTranslation">Bitte füge das Konto in der App selbst hinzu.</string>
-    <string name="davsync_conflict_copy" tools:ignore="ExtraTranslation">%1$s (Kopie vom Telefon)</string>
-    <string name="davsync_kind" tools:ignore="ExtraTranslation">Art des Servers</string>
-    <string name="davsync_kind_other" tools:ignore="ExtraTranslation">Andere</string>
-    <string name="davsync_zoho_region" tools:ignore="ExtraTranslation">Wo dein Zoho-Konto liegt</string>
-    <string name="davsync_note_nextcloud" tools:ignore="ExtraTranslation">Adresse und Benutzername deiner Nextcloud. Ein App-Passwort für dieses Telefon machst du in Nextcloud: Einstellungen, Sicherheit, Geräte &amp; Sitzungen.</string>
-    <string name="davsync_note_icloud" tools:ignore="ExtraTranslation">Die E-Mail deines Apple-Accounts und ein app-spezifisches Passwort für dieses Telefon, gemacht auf account.apple.com unter Anmeldung und Sicherheit.</string>
-    <string name="davsync_note_zoho" tools:ignore="ExtraTranslation">Deine Zoho-E-Mail und ein anwendungsspezifisches Passwort für dieses Telefon, gemacht in deinem Zoho-Konto unter Sicherheit.</string>
-    <string name="davsync_note_other" tools:ignore="ExtraTranslation">Die Adresse des Servers (meist reicht sein Name), dein Benutzername und ein Passwort; am besten ein App-Passwort für dieses Telefon, wo der Server welche hat.</string>
-    <string name="davsync_pick" tools:ignore="ExtraTranslation">Schalte die ein, die auf diesem Telefon sein sollen. Lass die aus, die schon eine andere App (DAVx5) abgleicht, sonst erscheinen sie doppelt.</string>
-    <string name="davsync_never_synced" tools:ignore="ExtraTranslation">Noch nicht abgeglichen.</string>
-    <string name="davsync_synced" tools:ignore="ExtraTranslation">Zuletzt abgeglichen: %1$s.</string>
-    <string name="davsync_syncing" tools:ignore="ExtraTranslation">Wird abgeglichen…</string>
-    <string name="davsync_unreachable" tools:ignore="ExtraTranslation">Der Server war nicht erreichbar; Änderungen von hier warten auf dem Telefon und gehen mit dem nächsten Abgleich. Zuletzt abgeglichen: %1$s.</string>
-    <string name="davsync_unreachable_never" tools:ignore="ExtraTranslation">Der Server war nicht erreichbar; Änderungen von hier warten auf dem Telefon und gehen mit dem nächsten Abgleich.</string>
-    <string name="davsync_refused" tools:ignore="ExtraTranslation">Der Server hat das Passwort abgelehnt. Mach auf dem Server ein neues App-Passwort und gib es unten bei „Passwort ändern“ ein.</string>
-    <string name="davsync_failed" tools:ignore="ExtraTranslation">Beim letzten Abgleich gab es ein Problem; der nächste versucht es wieder. Zuletzt abgeglichen: %1$s.</string>
-    <string name="davsync_failed_never" tools:ignore="ExtraTranslation">Beim letzten Abgleich gab es ein Problem; der nächste versucht es wieder.</string>
-    <string name="davsync_clock" tools:ignore="ExtraTranslation">Kein Abgleich: Bitte Datum und Uhrzeit des Telefons prüfen. Das Zertifikat des Servers passt nicht zum Datum auf dem Telefon. Zuletzt abgeglichen: %1$s.</string>
-    <string name="davsync_clock_never" tools:ignore="ExtraTranslation">Kein Abgleich: Bitte Datum und Uhrzeit des Telefons prüfen. Das Zertifikat des Servers passt nicht zum Datum auf dem Telefon.</string>
-    <string name="davsync_said" tools:ignore="ExtraTranslation">Der Server sagte: %1$s</string>
-    <string name="davsync_elsewhere_calendar" tools:ignore="ExtraTranslation">Wird auf diesem Telefon schon von DAVx5 abgeglichen. Schalte ihn dort zuerst aus, dann hier ein.</string>
-    <string name="davsync_maybe_calendar" tools:ignore="ExtraTranslation">DAVx5 gleicht auch einen Kalender mit diesem Namen ab. Ist es dieser, schalte ihn dort zuerst aus, sonst erscheinen seine Termine doppelt.</string>
-    <string name="davsync_elsewhere_book" tools:ignore="ExtraTranslation">DAVx5 gleicht auch ein Adressbuch mit diesem Namen ab. Ist es dieses, schalte es dort zuerst aus, sonst erscheint jeder darin doppelt.</string>
-    <string name="davsync_moving_calendars" tools:ignore="ExtraTranslation">Umzug von DAVx5: Schalte einen Kalender in DAVx5 aus und hier ein. Alles bleibt auf dem Server, und dieses Telefon holt es wieder.</string>
-    <string name="davsync_moving_contacts" tools:ignore="ExtraTranslation">Umzug von DAVx5: Schalte ein Adressbuch in DAVx5 aus und hier ein. Alle bleiben auf dem Server, und dieses Telefon holt sie wieder.</string>
-    <string name="davsync_change_password" tools:ignore="ExtraTranslation">Passwort ändern</string>
-    <string name="davsync_change_password_note" tools:ignore="ExtraTranslation">Wenn der Server ein neues App-Passwort für dieses Telefon hat</string>
-    <string name="davsync_new_password" tools:ignore="ExtraTranslation">Neues App-Passwort</string>
-    <string name="davsync_save" tools:ignore="ExtraTranslation">Speichern</string>
-    <string name="davsync_cancel" tools:ignore="ExtraTranslation">Abbrechen</string>
-    <string name="davsync_checking" tools:ignore="ExtraTranslation">Frage den Server…</string>
-    <string name="davsync_password_saved" tools:ignore="ExtraTranslation">Gespeichert. Es wird wieder abgeglichen.</string>
-    <string name="davsync_password_refused" tools:ignore="ExtraTranslation">Der Server hat dieses Passwort abgelehnt; nichts wurde geändert.</string>
-    <string name="davsync_password_unchecked" tools:ignore="ExtraTranslation">Der Server war nicht zu fragen, also wurde nichts geändert. Versuch es wieder, wenn er antwortet.</string>
-    <string name="davsync_channel" tools:ignore="ExtraTranslation">Probleme beim Abgleich</string>
-    <string name="davsync_refused_title" tools:ignore="ExtraTranslation">Für den Abgleich neu anmelden</string>
-    <string name="davsync_refused_notice" tools:ignore="ExtraTranslation">Der Server hat das Passwort für %1$s abgelehnt, also wird nichts abgeglichen, bis ein neues eingegeben ist (Einstellungen, dann die Serverseite, dann „Passwort ändern“).</string>
     <!-- shared-about drawers and privacy sections (5 Nov 2026) -->
     <string name="about_what">Alle, die du kennst, in den Reitern Alle, Favoriten und Gruppen. Die Seite einer Person zeigt jede Nummer zum Anrufen oder Schreiben, darunter deine letzten Anrufe mit ihr.</string>
     <string name="about_open_drawer">%1$s öffnen</string>
@@ -437,31 +398,6 @@
     <string name="privacy_kept">Was die App auf diesem Telefon speichert, bleibt, bis du es löschst, die Daten der App in den Android-Einstellungen löschst oder die App deinstallierst. Was außerhalb der App gespeichert, geteilt oder synchronisiert wurde, bleibt dort, bis es dort entfernt wird. Wie lange ein Dienst oder ein Server eine Anfrage speichert, bestimmt, wer ihn betreibt.</string>
     <string name="privacy_home">Wenn Home, der Launcher des Autors, auf dem Telefon ist, folgt die App dessen Schalter für den Dunkelmodus. Sie fragt Home nur, ob der Dunkelmodus an ist, und die Antwort bleibt auf dem Telefon.</string>
     <string name="legal_updated">Zuletzt aktualisiert am 29. Dezember 2026.</string>
-    <string name="davsync_new_calendar" tools:ignore="ExtraTranslation">Neuer Kalender</string>
-    <string name="davsync_new_calendar_note" tools:ignore="ExtraTranslation">Wird auf dem Server angelegt und hier eingeschaltet</string>
-    <string name="davsync_new_address_book" tools:ignore="ExtraTranslation">Neues Adressbuch</string>
-    <string name="davsync_new_address_book_note" tools:ignore="ExtraTranslation">Wird auf dem Server angelegt und hier eingeschaltet</string>
-    <string name="davsync_new_name" tools:ignore="ExtraTranslation">Name</string>
-    <string name="davsync_color" tools:ignore="ExtraTranslation">Farbe auf dem Server und anderen Geräten</string>
-    <string name="davsync_color_blue" tools:ignore="ExtraTranslation">Blau</string>
-    <string name="davsync_color_green" tools:ignore="ExtraTranslation">Grün</string>
-    <string name="davsync_color_red" tools:ignore="ExtraTranslation">Rot</string>
-    <string name="davsync_color_orange" tools:ignore="ExtraTranslation">Orange</string>
-    <string name="davsync_color_purple" tools:ignore="ExtraTranslation">Lila</string>
-    <string name="davsync_color_gray" tools:ignore="ExtraTranslation">Grau</string>
-    <string name="davsync_create" tools:ignore="ExtraTranslation">Anlegen</string>
-    <string name="davsync_creating" tools:ignore="ExtraTranslation">Frage den Server…</string>
-    <string name="davsync_create_no_home" tools:ignore="ExtraTranslation">Der Server hat für dieses Konto keinen Ort, um eines anzulegen.</string>
-    <string name="davsync_create_refused" tools:ignore="ExtraTranslation">Der Server hat es nicht angelegt.</string>
-    <string name="davsync_create_unreachable" tools:ignore="ExtraTranslation">Der Server war nicht erreichbar; es wurde nichts angelegt.</string>
-    <string name="davsync_create_password" tools:ignore="ExtraTranslation">Der Server hat das Passwort abgelehnt; es wurde nichts angelegt.</string>
-    <string name="davsync_interval" tools:ignore="ExtraTranslation">Gleicht von selbst ab</string>
-    <string name="davsync_interval_15m" tools:ignore="ExtraTranslation">15 Min.</string>
-    <string name="davsync_interval_1h" tools:ignore="ExtraTranslation">1 Std.</string>
-    <string name="davsync_interval_4h" tools:ignore="ExtraTranslation">4 Std.</string>
-    <string name="davsync_wifi_only" tools:ignore="ExtraTranslation">Nur über WLAN</string>
-    <string name="davsync_wifi_only_note" tools:ignore="ExtraTranslation">Der Abgleich von selbst wartet auf WLAN. Herunterziehen oder Jetzt abgleichen geht auch über mobile Daten.</string>
-    <string name="davsync_waiting_wifi" tools:ignore="ExtraTranslation">Der nächste Abgleich wartet auf WLAN.</string>
     <string name="settings_dark">Dunkelmodus</string>
     <string name="page_arrow_previous">Vorherige Seite</string>
     <string name="page_arrow_next">Nächste Seite</string>
