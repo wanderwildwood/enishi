@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Each app overrides these two with its own account types and product name. -->
+
+    <string name="davsync_use_app">Bitte füge das Konto in der App selbst hinzu.</string>
+    <!-- Title of an event or name of a contact kept as a copy when the server had changed it too. -->
+    <string name="davsync_conflict_copy">%1$s (Kopie vom Telefon)</string>
+
+    <!-- Sign-in: the kind of server, which fills in its address where it has a fixed one. -->
+    <string name="davsync_kind">Art des Servers</string>
+    <string name="davsync_kind_nextcloud">Nextcloud</string>
+    <string name="davsync_kind_icloud">iCloud</string>
+    <string name="davsync_kind_zoho">Zoho</string>
+    <string name="davsync_kind_other">Andere</string>
+    <string name="davsync_zoho_region">Wo dein Zoho-Konto liegt</string>
+    <string name="davsync_note_nextcloud">Adresse und Benutzername deiner Nextcloud. Ein App-Passwort für dieses Telefon machst du in Nextcloud: Einstellungen, Sicherheit, Geräte &amp; Sitzungen.</string>
+    <string name="davsync_note_icloud">Die E-Mail deines Apple-Accounts und ein app-spezifisches Passwort für dieses Telefon, gemacht auf account.apple.com unter Anmeldung und Sicherheit.</string>
+    <string name="davsync_note_zoho">Deine Zoho-E-Mail und ein anwendungsspezifisches Passwort für dieses Telefon, gemacht in deinem Zoho-Konto unter Sicherheit.</string>
+    <string name="davsync_note_other">Die Adresse des Servers (meist reicht sein Name), dein Benutzername und ein Passwort; am besten ein App-Passwort für dieses Telefon, wo der Server welche hat.</string>
+
+    <!-- Under an account, once signed in. -->
+    <string name="davsync_pick">Schalte die ein, die auf diesem Telefon sein sollen. Lass die aus, die schon eine andere App (DAVx5) abgleicht, sonst erscheinen sie doppelt.</string>
+    <string name="davsync_never_synced">Noch nicht abgeglichen.</string>
+    <string name="davsync_synced">Zuletzt abgeglichen: %1$s.</string>
+    <string name="davsync_syncing">Wird abgeglichen…</string>
+    <string name="davsync_unreachable">Der Server war nicht erreichbar; Änderungen von hier warten auf dem Telefon und gehen mit dem nächsten Abgleich. Zuletzt abgeglichen: %1$s.</string>
+    <string name="davsync_unreachable_never">Der Server war nicht erreichbar; Änderungen von hier warten auf dem Telefon und gehen mit dem nächsten Abgleich.</string>
+    <string name="davsync_refused">Der Server hat das Passwort abgelehnt. Mach auf dem Server ein neues App-Passwort und gib es unten bei „Passwort ändern“ ein.</string>
+    <string name="davsync_plain_http">Der Server nennt eine einfache http-Adresse, darum wurde das Passwort nicht gesendet. Er braucht https.</string>
+    <string name="davsync_failed">Beim letzten Abgleich gab es ein Problem; der nächste versucht es wieder. Zuletzt abgeglichen: %1$s.</string>
+    <string name="davsync_failed_never">Beim letzten Abgleich gab es ein Problem; der nächste versucht es wieder.</string>
+    <!-- The server's certificate is not valid at the phone's date: nearly always a wrong clock. -->
+    <string name="davsync_clock">Kein Abgleich: Bitte Datum und Uhrzeit des Telefons prüfen. Das Zertifikat des Servers passt nicht zum Datum auf dem Telefon. Zuletzt abgeglichen: %1$s.</string>
+    <string name="davsync_clock_never">Kein Abgleich: Bitte Datum und Uhrzeit des Telefons prüfen. Das Zertifikat des Servers passt nicht zum Datum auf dem Telefon.</string>
+    <!-- The server's or the system's own words about what went wrong, under the status line. -->
+    <string name="davsync_said">Der Server sagte: %1$s</string>
+
+    <!-- Already synced on this phone by another app. -->
+    <string name="davsync_elsewhere_calendar">Wird auf diesem Telefon schon von DAVx5 abgeglichen. Schalte ihn dort zuerst aus, dann hier ein.</string>
+    <string name="davsync_maybe_calendar">DAVx5 gleicht auch einen Kalender mit diesem Namen ab. Ist es dieser, schalte ihn dort zuerst aus, sonst erscheinen seine Termine doppelt.</string>
+    <string name="davsync_elsewhere_book">DAVx5 gleicht auch ein Adressbuch mit diesem Namen ab. Ist es dieses, schalte es dort zuerst aus, sonst erscheint jeder darin doppelt.</string>
+    <string name="davsync_moving_calendars">Umzug von DAVx5: Schalte einen Kalender in DAVx5 aus und hier ein. Alles bleibt auf dem Server, und dieses Telefon holt es wieder.</string>
+    <string name="davsync_moving_contacts">Umzug von DAVx5: Schalte ein Adressbuch in DAVx5 aus und hier ein. Alle bleiben auf dem Server, und dieses Telefon holt sie wieder.</string>
+
+    <!-- A new password for an account that is already signed in. -->
+    <string name="davsync_change_password">Passwort ändern</string>
+    <string name="davsync_change_password_note">Wenn der Server ein neues App-Passwort für dieses Telefon hat</string>
+    <string name="davsync_new_password">Neues App-Passwort</string>
+    <string name="davsync_save">Speichern</string>
+    <string name="davsync_cancel">Abbrechen</string>
+    <string name="davsync_checking">Frage den Server…</string>
+    <string name="davsync_password_saved">Gespeichert. Es wird wieder abgeglichen.</string>
+    <string name="davsync_password_refused">Der Server hat dieses Passwort abgelehnt; nichts wurde geändert.</string>
+    <string name="davsync_password_unchecked">Der Server war nicht zu fragen, also wurde nichts geändert. Versuch es wieder, wenn er antwortet.</string>
+
+    <!-- The notification when a background sync is refused. -->
+    <string name="davsync_channel">Probleme beim Abgleich</string>
+    <string name="davsync_refused_title">Für den Abgleich neu anmelden</string>
+    <string name="davsync_refused_notice">Der Server hat das Passwort für %1$s abgelehnt, also wird nichts abgeglichen, bis ein neues eingegeben ist (Einstellungen, dann die Serverseite, dann „Passwort ändern“).</string>
+    <string name="davsync_new_calendar">Neuer Kalender</string>
+    <string name="davsync_new_calendar_note">Wird auf dem Server angelegt und hier eingeschaltet</string>
+    <string name="davsync_new_address_book">Neues Adressbuch</string>
+    <string name="davsync_new_address_book_note">Wird auf dem Server angelegt und hier eingeschaltet</string>
+    <string name="davsync_new_name">Name</string>
+    <string name="davsync_color">Farbe auf dem Server und anderen Geräten</string>
+    <string name="davsync_color_blue">Blau</string>
+    <string name="davsync_color_green">Grün</string>
+    <string name="davsync_color_red">Rot</string>
+    <string name="davsync_color_orange">Orange</string>
+    <string name="davsync_color_purple">Lila</string>
+    <string name="davsync_color_gray">Grau</string>
+    <string name="davsync_create">Anlegen</string>
+    <string name="davsync_creating">Frage den Server…</string>
+    <string name="davsync_create_no_home">Der Server hat für dieses Konto keinen Ort, um eines anzulegen.</string>
+    <string name="davsync_create_refused">Der Server hat es nicht angelegt.</string>
+    <string name="davsync_create_unreachable">Der Server war nicht erreichbar; es wurde nichts angelegt.</string>
+    <string name="davsync_create_password">Der Server hat das Passwort abgelehnt; es wurde nichts angelegt.</string>
+    <string name="davsync_interval">Gleicht von selbst ab</string>
+    <string name="davsync_interval_15m">15 Min.</string>
+    <string name="davsync_interval_1h">1 Std.</string>
+    <string name="davsync_interval_4h">4 Std.</string>
+    <string name="davsync_wifi_only">Nur über WLAN</string>
+    <string name="davsync_wifi_only_note">Der Abgleich von selbst wartet auf WLAN. Herunterziehen oder Jetzt abgleichen geht auch über mobile Daten.</string>
+    <string name="davsync_waiting_wifi">Der nächste Abgleich wartet auf WLAN.</string>
+</resources>
